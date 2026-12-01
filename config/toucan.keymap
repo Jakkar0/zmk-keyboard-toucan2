@@ -6,9 +6,11 @@
 
 #define BASE 0
 #define NUNA 1 // numbers + nav
-#define SYM  2
-#define MISC 3
-#define MOU  4
+#define MACNAV 2 // mac-mode Home/End -> Cmd+Left/Right (active while NUNA+MAC)
+#define SYM  3
+#define MISC 4
+#define MOU  5
+#define MAC  6 // macOS host mode flag, toggled from MISC (bindings live in MACNAV)
 
 / {
     conditional_layers {
@@ -16,6 +18,10 @@
         tri_layer {
             if-layers = <NUNA SYM>;
             then-layer = <MISC>;
+        };
+        mac_nav {
+            if-layers = <NUNA MAC>;
+            then-layer = <MACNAV>;
         };
     };
 
@@ -42,6 +48,16 @@
             >;
         };
 
+        macnav {
+            display-name = "MNAV";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans        &trans &kp LG(LEFT) &trans &kp LG(RIGHT) &trans &trans
+                &trans &trans &trans &trans &trans &trans        &trans &trans       &trans &trans        &trans &trans
+                &trans &trans &trans &trans &trans &trans        &trans &trans       &trans &trans        &trans &trans
+                                     &trans &trans &trans        &trans &trans &trans
+            >;
+        };
+
         sym {
             display-name = "SYM";
             bindings = <
@@ -55,9 +71,9 @@
         misc {
             display-name = "MISC";
             bindings = <
-                &trans &kp F1  &kp F2  &kp F3 &kp F4 &kp F5                &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none
-                &trans &kp F6  &kp F7  &kp F8 &kp F9 &kp F10               &none        &kp C_VOL_DN &kp C_MUTE   &kp C_VOL_UP &none        &bt BT_CLR
-                &trans &kp F11 &kp F12 &none  &none  &studio_unlock        &kp PSCRN    &kp C_PREV   &kp C_PP     &kp C_NEXT   &trans       &trans
+                &trans &kp F1  &kp F2  &kp F3 &kp F4   &kp F5                &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none
+                &trans &kp F6  &kp F7  &kp F8 &kp F9   &kp F10               &none        &kp C_VOL_DN &kp C_MUTE   &kp C_VOL_UP &none        &bt BT_CLR
+                &trans &kp F11 &kp F12 &none  &tog MAC &studio_unlock        &kp PSCRN    &kp C_PREV   &kp C_PP     &kp C_NEXT   &trans       &trans
                                                &trans &trans &trans        &trans &trans &trans
             >;
         };
@@ -72,8 +88,14 @@
             >;
         };
 
-        extra_2 {
-                status = "reserved";
+        macos {
+            display-name = "MAC";
+            bindings = <
+                &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans
+                                     &trans &trans &trans        &trans &trans &trans
+            >;
         };
 
         extra_3 {

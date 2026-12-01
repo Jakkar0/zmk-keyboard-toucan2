@@ -154,8 +154,25 @@ ZMK_SUBSCRIPTION(widget_battery_peripheral_status, zmk_peripheral_battery_state_
  * Layer status
  **/
 
+#define MACOS_FLAG_LAYER_INDEX 6
+static zmk_keymap_layer_index_t highest_layer_active_for_display(void) {
+    for (int idx = ZMK_KEYMAP_LAYERS_LEN - 1; idx >= 0; idx--) {
+        if (idx == MACOS_FLAG_LAYER_INDEX) {
+            continue;
+        }
+        zmk_keymap_layer_id_t id = zmk_keymap_layer_index_to_id(idx);
+        if (id == ZMK_KEYMAP_LAYER_ID_INVAL) {
+            continue;
+        }
+        if (zmk_keymap_layer_active(id)) {
+            return idx;
+        }
+    }
+    return 0;
+}
+
 static void set_layer_status(struct zmk_widget_screen *widget, struct layer_status_state state) {
-    widget->state.layer_index = zmk_keymap_highest_layer_active();
+    widget->state.layer_index = highest_layer_active_for_display();
     draw_top(widget->obj, widget->cbuf3, &widget->state);
 }
 
@@ -165,7 +182,7 @@ static void layer_status_update_cb(struct layer_status_state state) {
 }
 
 static struct layer_status_state layer_status_get_state(const zmk_event_t *eh) {
-    uint8_t index = zmk_keymap_highest_layer_active();
+    uint8_t index = highest_layer_active_for_display();
     return (struct layer_status_state) {
         .index = index
     };
