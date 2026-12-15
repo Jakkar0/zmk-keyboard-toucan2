@@ -3,7 +3,7 @@
 #include "profile_name_arc.h"
 #include "../assets/custom_fonts.h"
 
-#define NAME_LEN 8
+#define NAME_LEN 7
 
 static const char *profile_name(int index) {
     static char name[NAME_LEN + 1];
