@@ -5,6 +5,13 @@ config TOUCAN_STATUS_SCREEN
     default 2
     range 0 2
 
+config TOUCAN_BLE_PROFILE_NAMES
+    string "Comma separated names for the BLE profiles, in slot order"
+    default ""
+    help
+      Shown in the bottom row of the status screen. Keep each name to 8
+      characters; unnamed slots show nothing.
+
 config LV_Z_VDB_SIZE
     default 100
 

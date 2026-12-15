@@ -1,5 +1,6 @@
 #include <zephyr/kernel.h>
 #include "profile_arc.h"
+#include "profile_name_arc.h"
 
 #define BT_DOT_X        126
 #define BT_DOT_START_Y  105
@@ -41,4 +42,6 @@ void draw_profile_status(lv_obj_t *canvas, const struct status_state *state) {
                                bg, fg, 1);
         }
     }
+
+    draw_profile_name(canvas, state);
 }
