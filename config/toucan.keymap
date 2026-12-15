@@ -7,7 +7,7 @@
 #define BASE 0
 #define NUNA 1 // numbers + nav
 #define SYM  2
-#define MISC 3
+#define ADJ  3
 #define MOU  4
 
 / {
@@ -15,7 +15,7 @@
         compatible = "zmk,conditional-layers";
         tri_layer {
             if-layers = <NUNA SYM>;
-            then-layer = <MISC>;
+            then-layer = <ADJ>;
         };
     };
 
@@ -52,8 +52,8 @@
             >;
         };
 
-        misc {
-            display-name = "MISC";
+        adj {
+            display-name = "ADJ";
             bindings = <
                 &trans &kp F1  &kp F2  &kp F3 &kp F4 &kp F5                &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans
                 &trans &kp F6  &kp F7  &kp F8 &kp F9 &kp F10               &none        &kp C_VOL_DN &kp C_MUTE   &kp C_VOL_UP &none        &bt BT_CLR
